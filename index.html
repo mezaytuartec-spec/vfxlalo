@@ -31,7 +31,7 @@
     background:var(--bg);color:var(--ink);letter-spacing:-.015em;line-height:1.5;-webkit-font-smoothing:antialiased}
   ::selection{background:var(--cyan);color:var(--night)}
   a{color:inherit;text-decoration:none}
-  img{display:block;max-width:100%}
+  img{display:block;max-width:100%;height:auto}
   .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
@@ -110,7 +110,6 @@
     aspect-ratio:var(--r);background:var(--ink);
     -webkit-mask:var(--img) center/contain no-repeat;mask:var(--img) center/contain no-repeat}
   .t-clientes{--img:url("assets/brand/t-clientes.png");--r:9.877}
-  .t-trabajos{--img:url("assets/brand/t-trabajos.png");--r:10.884}
   .t-testimonio{--img:url("assets/brand/t-testimonio.png");--r:12.403}
   .t-contactame{--img:url("assets/brand/t-contactame.png");--r:13.445}
 
@@ -124,6 +123,8 @@
   .quote{max-width:640px;margin:0 auto;border-radius:26px;padding:14px;
     box-shadow:0 24px 50px -20px rgba(0,0,0,.4)}
   .quote img{width:100%;border-radius:16px}
+  .works{padding:36px 0 0}
+  .works .wrap{padding-bottom:110px;border-bottom:1px solid var(--line)}
   .reels{display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
   .reels .window{width:min(340px,100%);box-shadow:0 18px 40px -18px rgba(0,0,0,.35);transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
   .reels .window:hover{transform:translateY(-4px);box-shadow:0 26px 50px -18px rgba(0,0,0,.4),0 0 0 1px rgba(0,200,255,.35),0 0 40px -10px rgba(0,200,255,.45)}
@@ -169,6 +170,9 @@
     .stage::before{width:320px;height:240px}
     .contact-card::before{width:360px}
     section,.contact{padding:84px 0}
+    .works{padding:20px 0 0}
+    .works .wrap{padding-bottom:84px}
+    .reels{gap:20px}
     footer{padding-bottom:120px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -218,6 +222,20 @@
     </div>
   </header>
 
+  <!-- TRABAJOS -->
+  <section id="trabajos" class="works" aria-label="Trabajos">
+    <div class="wrap">
+      <div class="reels">
+        <div class="window reveal"><div class="media vertical">
+          <video src="assets/video03.mp4" poster="assets/video03_poster.webp" controls playsinline preload="none"></video>
+        </div></div>
+        <div class="window reveal"><div class="media vertical">
+          <video src="assets/video02.mp4" poster="assets/video02_poster.webp" controls playsinline preload="none"></video>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- CLIENTES -->
   <section id="clientes">
     <div class="wrap">
@@ -231,23 +249,8 @@
     </div>
   </section>
 
-  <!-- TRABAJOS -->
-  <section id="trabajos" class="band">
-    <div class="wrap">
-      <div class="head reveal"><h2 class="akira t-trabajos"><span class="sr">Trabajos</span></h2></div>
-      <div class="reels">
-        <div class="window reveal"><div class="media vertical">
-          <video src="assets/video03.mp4" poster="assets/video03_poster.webp" controls playsinline preload="none"></video>
-        </div></div>
-        <div class="window reveal"><div class="media vertical">
-          <video src="assets/video02.mp4" poster="assets/video02_poster.webp" controls playsinline preload="none"></video>
-        </div></div>
-      </div>
-    </div>
-  </section>
-
   <!-- TESTIMONIO -->
-  <section id="testimonio">
+  <section id="testimonio" class="band">
     <div class="wrap">
       <div class="head reveal"><h2 class="akira t-testimonio"><span class="sr">Testimonio</span></h2></div>
       <div class="quote night alt reveal">
