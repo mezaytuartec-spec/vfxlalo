@@ -6,6 +6,9 @@
 <title>VFX Lalo</title>
 <meta name="description" content="Te ayudo a editar videos llamativos de alta calidad que se traducen a ventas.">
 <meta name="theme-color" content="#11191e">
+<!-- La página ya es oscura: así el modo oscuro del celular no la invierte ni le cambia colores -->
+<meta name="color-scheme" content="only dark">
+<meta name="supported-color-schemes" content="dark">
 <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/brand/favicon-96.png" sizes="96x96">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -14,31 +17,39 @@
 <meta property="og:image" content="assets/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/brand/logo-vertical.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/brand/degradado-1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/bg-poster.webp">
 <script>document.documentElement.className="js"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f5f5f7; --bg-2:#ececef; --ink:#1d1d1f; --muted:#696970; --line:#dcdce0;
+    --bg:#080c0e; --bg-2:rgba(255,255,255,.025); --ink:#f3eeea; --muted:rgba(243,238,234,.56); --line:rgba(255,255,255,.09);
     --cyan:#00c8ff; --cream:#fdf3ee; --night:#11191e; --night-2:#0b1013;
     --grad-1:url("assets/brand/degradado-1.webp"); --grad-2:url("assets/brand/degradado-2.webp");
     --radius:22px; --ease:cubic-bezier(.22,1,.36,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:110px}
+  html{scroll-behavior:smooth;scroll-padding-top:110px;color-scheme:only dark;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{font-family:"SF Pro Display",Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    background:var(--bg);color:var(--ink);letter-spacing:-.015em;line-height:1.5;-webkit-font-smoothing:antialiased}
+    background:transparent;color:var(--ink);letter-spacing:-.015em;line-height:1.5;-webkit-font-smoothing:antialiased}
   ::selection{background:var(--cyan);color:var(--night)}
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%;height:auto}
   .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* Fondo animado (video en loop, sin audio) */
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg) url("assets/bg-poster.webp") center/cover no-repeat;pointer-events:none}
+  .bg video{width:100%;height:100%;object-fit:cover;display:block}
+  .bg::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 0%,transparent 40%,rgba(8,12,14,.55) 100%),linear-gradient(rgba(8,12,14,.15),rgba(8,12,14,.45))}
   :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
 
   /* Superficie con el degradado de la marca */
   .night{background:var(--night) var(--grad-1) center/cover no-repeat;color:var(--cream)}
   .night.alt{background-image:var(--grad-2)}
+  .night{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 
   /* ---------- Marca arriba a la izquierda ---------- */
   .brand{position:absolute;top:24px;left:max(24px,calc((100% - 1180px)/2));display:flex;align-items:center;gap:12px;z-index:5}
@@ -82,7 +93,7 @@
 
   /* ---------- Tarjetas de video ---------- */
   .window{background:#0d0d0f;border-radius:var(--radius);overflow:hidden;
-    box-shadow:0 30px 70px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06)}
+    box-shadow:0 30px 70px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07)}
   .media{position:relative;aspect-ratio:16/9;background:#0d0d0f}
   .media.vertical{aspect-ratio:9/16}
   .media iframe,.media video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
@@ -101,7 +112,7 @@
 
   /* ---------- Secciones ---------- */
   section{padding:120px 0}
-  .band{background:var(--bg-2)}
+  .band{background:var(--bg-2);border-block:1px solid var(--line);backdrop-filter:blur(2px)}
   .head{display:flex;align-items:center;gap:18px;margin-bottom:56px}
   .head::before{content:"";width:10px;height:10px;border-radius:50%;flex:none;background:var(--cyan);box-shadow:0 0 14px rgba(0,200,255,.7)}
   /* Títulos en Akira Expanded: imagen del texto usada como máscara para poder colorearla */
@@ -121,12 +132,12 @@
 
   /* Testimonio */
   .quote{max-width:640px;margin:0 auto;border-radius:26px;padding:14px;
-    box-shadow:0 24px 50px -20px rgba(0,0,0,.4)}
+    box-shadow:0 24px 50px -20px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.07)}
   .quote img{width:100%;border-radius:16px}
   .works{padding:36px 0 0}
   .works .wrap{padding-bottom:110px;border-bottom:1px solid var(--line)}
   .reels{display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
-  .reels .window{width:min(340px,100%);box-shadow:0 18px 40px -18px rgba(0,0,0,.35);transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+  .reels .window{width:min(340px,100%);box-shadow:0 18px 40px -18px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07);transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
   .reels .window:hover{transform:translateY(-4px);box-shadow:0 26px 50px -18px rgba(0,0,0,.4),0 0 0 1px rgba(0,200,255,.35),0 0 40px -10px rgba(0,200,255,.45)}
 
   /* Contacto */
@@ -178,10 +189,15 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
     .js .reveal{opacity:1;transform:none}
+    .bg video{display:none}
   }
 </style>
 </head>
 <body>
+
+<div class="bg" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="auto" poster="assets/bg-poster.webp"><source src="assets/bg.mp4" type="video/mp4"></video>
+</div>
 
 <a class="brand" href="#inicio" aria-label="VFX Lalo, inicio">
   <img src="assets/brand/favicon-96.png" alt="" width="40" height="40">
@@ -299,7 +315,12 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach(s => s && spy.observe(s));
 
-  const vids = document.querySelectorAll('video');
+  const vids = document.querySelectorAll('main video');
+
+  // Fondo: no corre si el usuario pidió menos movimiento, y se pausa con la pestaña oculta
+  const bgv = document.querySelector('.bg video');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bgv.removeAttribute('autoplay'); bgv.pause(); }
+  else document.addEventListener('visibilitychange', () => document.hidden ? bgv.pause() : bgv.play().catch(() => {}));
 
   // Video de YouTube: se carga solo al tocar play (la página abre mucho más rápido)
   document.querySelectorAll('.yt').forEach(b => b.addEventListener('click', () => {
